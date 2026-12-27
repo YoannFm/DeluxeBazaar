@@ -29,6 +29,9 @@ public class ConfirmMenu {
     }
 
     public void openMenu(String name, String type, Integer amount, double unitPrice) {
+        if (PlayerBazaar.isBlocked(player, true))
+            return;
+
         if (section == null)
             return;
 
@@ -86,7 +89,7 @@ public class ConfirmMenu {
                 DeluxeBazaar.getInstance().economyHandler.event(player, "sell", bazaarItem, amount);
             }
 
-            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player.getUniqueId()));
+            PlayerBazaar playerBazaar = PlayerBazaar.of(player);
             if (type.equalsIgnoreCase("buyOrder")) {
                 int maximumOrderAmount = DeluxeBazaar.getInstance().configFile.getInt("settings.maximum_buy_order_amount");
                 if (maximumOrderAmount > 0 && playerBazaar.getBuyOrders().size() >= maximumOrderAmount) {
@@ -149,7 +152,7 @@ public class ConfirmMenu {
 
                 Utils.sendMessage(player, "setup_buy_order", placeholderUtil);
 
-                DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER CREATED BUY ORDER] " + player.getName() + " (" + player.getUniqueId() + ") setup " + (amount) + "x " + name + " buy order for " + (unitPrice * amount) + " coins.");
+                DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER CREATED BUY ORDER] " + player.getName() + " (" + PlayerBazaar.getId(player) + ") setup " + (amount) + "x " + name + " buy order for " + (unitPrice * amount) + " coins.");
                 if (DeluxeBazaar.getInstance().discordWebhook != null)
                     DeluxeBazaar.getInstance().discordWebhook.sendMessage("setup_buy_order", placeholderUtil
                             .addPlaceholder("%player_name%", player.getName())
@@ -255,7 +258,7 @@ public class ConfirmMenu {
 
                 Utils.sendMessage(player, "setup_sell_offer", placeholderUtil);
 
-                DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER CREATED SELL OFFER] " + player.getName() + " (" + player.getUniqueId() + ") setup " + (amount) + "x " + name + " sell offer for " + (unitPrice * amount) + " coins.");
+                DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER CREATED SELL OFFER] " + player.getName() + " (" + PlayerBazaar.getId(player) + ") setup " + (amount) + "x " + name + " sell offer for " + (unitPrice * amount) + " coins.");
                 if (DeluxeBazaar.getInstance().discordWebhook != null)
                     DeluxeBazaar.getInstance().discordWebhook.sendMessage("setup_sell_offer", placeholderUtil
                             .addPlaceholder("%player_name%", player.getName())

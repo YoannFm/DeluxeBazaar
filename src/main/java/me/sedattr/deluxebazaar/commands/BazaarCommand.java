@@ -66,7 +66,7 @@ public class BazaarCommand implements CommandExecutor, TabCompleter {
 
                     DeluxeBazaar.getInstance().itemHandler.updateSellableItems(player);
 
-                    playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+                    playerBazaar = PlayerBazaar.of(player);
                     HashMap<String, Integer> items = playerBazaar.getSellableItems();
                     if (items.isEmpty()) {
                         Utils.sendMessage(player, "no_sellable_item");
@@ -84,7 +84,7 @@ public class BazaarCommand implements CommandExecutor, TabCompleter {
                         return false;
                     }
 
-                    playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+                    playerBazaar = PlayerBazaar.of(player);
                     String category = playerBazaar.getCategory();
                     if (category == null || category.isEmpty() || category.equalsIgnoreCase("search"))
                         category = DeluxeBazaar.getInstance().configFile.getString("settings.default_category", "mining");
@@ -135,7 +135,7 @@ public class BazaarCommand implements CommandExecutor, TabCompleter {
                 return false;
             }
 
-            playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+            playerBazaar = PlayerBazaar.of(player);
             String category = playerBazaar.getCategory();
             if (category == null || category.isEmpty() || category.equalsIgnoreCase("search"))
                 category = DeluxeBazaar.getInstance().configFile.getString("settings.default_category", "mining");

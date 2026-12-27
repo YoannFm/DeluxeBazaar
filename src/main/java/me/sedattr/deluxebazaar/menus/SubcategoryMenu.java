@@ -33,7 +33,10 @@ public class SubcategoryMenu {
     }
 
     public void openMenu(String name) {
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        if (PlayerBazaar.isBlocked(player, true))
+            return;
+
+        PlayerBazaar playerBazaar = PlayerBazaar.of(player);
 
         this.subcategorySection = DeluxeBazaar.getInstance().itemsFile.getConfigurationSection("groups." + name);
         if (this.subcategorySection == null)
@@ -82,7 +85,7 @@ public class SubcategoryMenu {
         ConfigurationSection manageSection = this.section.getConfigurationSection("manage");
         List<String> lore = new ArrayList<>();
 
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(player);
         List<PlayerOrder> orders = new ArrayList<>();
         orders.addAll(playerBazaar.getBuyOrders());
         orders.addAll(playerBazaar.getSellOffers());
@@ -234,7 +237,7 @@ public class SubcategoryMenu {
         if (items.isEmpty())
             return;
 
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(player);
         String mode = playerBazaar.getMode();
 
         for (String entry : items) {

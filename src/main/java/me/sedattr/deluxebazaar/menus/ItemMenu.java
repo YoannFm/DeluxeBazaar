@@ -28,6 +28,9 @@ public class ItemMenu {
     }
 
     public void openMenu(String name) {
+        if (PlayerBazaar.isBlocked(player, true))
+            return;
+
         if (section == null)
             return;
 
@@ -47,7 +50,7 @@ public class ItemMenu {
             }
         }
 
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(player);
         String categoryName = DeluxeBazaar.getInstance().categoriesFile.getString(playerBazaar.getCategory() + ".name");
 
         double buyPrice = BazaarItemHook.getBuyPrice(player, name, 1);

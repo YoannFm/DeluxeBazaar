@@ -1,5 +1,6 @@
 package me.sedattr.deluxebazaar.handlers;
 
+import me.sedattr.deluxebazaar.managers.PlayerBazaar;
 import me.sedattr.deluxebazaar.DeluxeBazaar;
 import me.sedattr.bazaarapi.BazaarItemHook;
 import me.sedattr.bazaarapi.events.BazaarItemBuyEvent;
@@ -57,7 +58,7 @@ public class EconomyHandler {
         if (item == null)
             return false;
 
-        if (amount < 1)
+        if (amount < 1 || PlayerBazaar.getId(player).equals(PlayerBazaar.NO_PROFILE) || PlayerBazaar.isBlocked(player, sendMessages))
             return false;
 
         double price = BazaarItemHook.getBuyPrice(player, item.getName(), amount);
@@ -112,7 +113,7 @@ public class EconomyHandler {
         Utils.executeCommands(player, item.getName(), "itemCommands.buy");
         Utils.playSound(player, "bought_item");
 
-        DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER BOUGHT ITEM] " + player.getName() + " (" + player.getUniqueId() + ") bought " + (amount) + "x " + item.getName() + " for total " + (price) + " coins.");
+        DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER BOUGHT ITEM] " + player.getName() + " (" + PlayerBazaar.getId(player) + ") bought " + (amount) + "x " + item.getName() + " for total " + (price) + " coins.");
         if (sendMessages) {
             Utils.sendMessage(player, "bought", placeholderUtil);
             if (DeluxeBazaar.getInstance().discordWebhook != null)
@@ -126,6 +127,9 @@ public class EconomyHandler {
     }
 
     public Boolean sellEvent(Player player, BazaarItem item, int count, Boolean sendMessages) {
+        if (PlayerBazaar.getId(player).equals(PlayerBazaar.NO_PROFILE) || PlayerBazaar.isBlocked(player, sendMessages))
+            return false;
+
         if (count < 1) {
             if (sendMessages)
                 Utils.sendMessage(player, "no_item_found");
@@ -199,7 +203,7 @@ public class EconomyHandler {
         Utils.playSound(player, "sold_item");
 
         if (sendMessages) {
-            DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER SOLD ITEM] " + player.getName() + " (" + player.getUniqueId() + ") sold " + (count) + "x " + item.getName() + " for total " + (price) + " coins.");
+            DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER SOLD ITEM] " + player.getName() + " (" + PlayerBazaar.getId(player) + ") sold " + (count) + "x " + item.getName() + " for total " + (price) + " coins.");
 
             placeholderUtil
                     .addPlaceholder("%total_price%", DeluxeBazaar.getInstance().numberFormat.format(price))

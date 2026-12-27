@@ -126,6 +126,7 @@ reached_maximum_sell_offer: "&8[&cBazaar&8] &7You have reached the maximum sell 
 filled_buy_order: "&8[&aBazaar&8] &7Your &a%total_amount%x %item_name_colored% &7buy order was filled!"
 filled_sell_offer: "&8[&eBazaar&8] &7Your &e%total_amount%x %item_name_colored% &7sell offer was filled!"
 
+blocked_by_profile_mode: "&8[&cBazaar&8] &7Tu es en mode &f%profile_mode%&7, tu n'as pas accès au bazaar !"
 no_permission_for_item: "&8[&cBazaar&8] &7You don't have enough permission for this item!"
 not_enough_stock: "&8[&cBazaar&8] &7This item need &f%required_amount%x &7more stock!"
 maximum_amount: "&8[&cBazaar&8] &7You can write up to &f%maximum_amount%x&7!"

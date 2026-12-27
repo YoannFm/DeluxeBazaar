@@ -81,11 +81,11 @@ public class OrderSettingsMenu implements MenuManager {
                         return;
                     }
                     DeluxeBazaar.getInstance().orderHandler.deleteOrder(player, order);
-                    DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER CANCELLED BUY ORDER] " + player.getName() + " (" + player.getUniqueId() + ") cancelled " + (order.getAmount()) + "x " + name + " buy order. (" + (left * order.getPrice()) + " coins)");
+                    DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER CANCELLED BUY ORDER] " + player.getName() + " (" + PlayerBazaar.getId(player) + ") cancelled " + (order.getAmount()) + "x " + name + " buy order. (" + (left * order.getPrice()) + " coins)");
                     Utils.sendMessage(player, "cancelled_buy_order", placeholderUtil);
                 } else {
                     DeluxeBazaar.getInstance().orderHandler.deleteOrder(player, order);
-                    DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER CANCELLED SELL OFFER] " + player.getName() + " (" + player.getUniqueId() + ") cancelled " + (order.getAmount()) + "x " + name + " sell offer. (" + (left * order.getPrice()) + " coins)");
+                    DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER CANCELLED SELL OFFER] " + player.getName() + " (" + PlayerBazaar.getId(player) + ") cancelled " + (order.getAmount()) + "x " + name + " sell offer. (" + (left * order.getPrice()) + " coins)");
                     DeluxeBazaar.getInstance().itemHandler.giveBazaarItems(player, exampleItem, left);
                     Utils.sendMessage(player, "cancelled_sell_offer", placeholderUtil);
                 }
@@ -124,7 +124,7 @@ public class OrderSettingsMenu implements MenuManager {
 
     // is the order still in the player's order list?
     private boolean isActive() {
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(player.getUniqueId());
+        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(PlayerBazaar.getId(player));
         if (playerBazaar == null)
             return false;
 
@@ -133,6 +133,10 @@ public class OrderSettingsMenu implements MenuManager {
 
     @Override
     public void inputResult(String input) {
+        // changing the price is trading, only collecting and cancelling are allowed
+        if (PlayerBazaar.isBlocked(player, true))
+            return;
+
         double number;
         try {
             number = Double.parseDouble(input);

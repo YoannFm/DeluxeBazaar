@@ -19,7 +19,7 @@ public class PlayerOrder {
     @Setter private int filled = 0;
 
     public PlayerOrder(OfflinePlayer player, UUID uuid, BazaarItem item, OrderType type, double price, int amount) {
-        this.player = player.getUniqueId();
+        this.player = PlayerBazaar.getId(player);
         this.item = item;
         this.type = type;
         this.price = price;

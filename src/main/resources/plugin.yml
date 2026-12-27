@@ -26,6 +26,7 @@ softdepend:
   - eco
   - DeluxeBazaarRedis
   - EdPrison
+  - NovaProfil
   - CMI
 
 commands:
@@ -35,3 +36,8 @@ commands:
   bazaaradmin:
     description: Default bazaar admin command.
     aliases: [deluxebazaaradmin, bzadmin, bzradmin]
+
+permissions:
+  deluxebazaar.access.bypass:
+    description: Allows using /bazaar without going through the NPC.
+    default: op

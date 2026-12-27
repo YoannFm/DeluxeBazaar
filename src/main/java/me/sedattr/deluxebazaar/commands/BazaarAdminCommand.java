@@ -197,7 +197,7 @@ public class BazaarAdminCommand implements CommandExecutor, TabCompleter {
                     TaskUtils.runFor(target, () -> {
                         DeluxeBazaar.getInstance().itemHandler.updateSellableItems(target);
 
-                        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(target.getUniqueId(), new PlayerBazaar(target));
+                        PlayerBazaar playerBazaar = PlayerBazaar.of(target);
                         HashMap<String, Integer> items = playerBazaar.getSellableItems();
                         if (items == null || items.isEmpty()) {
                             Utils.sendMessage(target, "no_sellable_item");

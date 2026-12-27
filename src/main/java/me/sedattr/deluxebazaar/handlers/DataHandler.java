@@ -82,6 +82,18 @@ public class DataHandler {
     }
 
     public void loadAddons() {
+        // the listener stays registered when the plugin is reloaded
+        if (Bukkit.getPluginManager().isPluginEnabled("NovaProfil")) {
+            if (DeluxeBazaar.getInstance().novaProfilAddon == null) {
+                DeluxeBazaar.getInstance().novaProfilAddon = new NovaProfilAddon();
+                Bukkit.getPluginManager().registerEvents(DeluxeBazaar.getInstance().novaProfilAddon, DeluxeBazaar.getInstance());
+                Logger.sendConsoleMessage("Enabled &fNovaProfil %level_color%support!", Logger.LogLevel.INFO);
+            }
+            if (!DeluxeBazaar.getInstance().configFile.getString("economy.type", "vault").equalsIgnoreCase("vault"))
+                Logger.sendConsoleMessage("NovaProfil only separates the money of Vault, so all profiles of a player share the same bazaar balance!", Logger.LogLevel.WARN);
+        } else if (Bukkit.getPluginManager().getPlugin("NovaProfil") != null)
+            Logger.sendConsoleMessage("NovaProfil is installed but it is not enabled! Profiles are ignored, so players use the orders of their first one.", Logger.LogLevel.ERROR);
+
         ConfigurationSection addons = DeluxeBazaar.getInstance().configFile.getConfigurationSection("addons");
         if (addons == null)
             return;

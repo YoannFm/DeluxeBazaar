@@ -6,7 +6,6 @@ import me.sedattr.bazaarapi.events.BazaarItemSellEvent;
 import me.sedattr.deluxebazaar.managers.*;
 import me.sedattr.deluxebazaar.others.PlaceholderUtil;
 import me.sedattr.deluxebazaar.others.Utils;
-import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -38,12 +37,12 @@ public class BazaarListeners implements Listener {
 
                 if (newCount > count) {
                     orderPrice.setItemAmount(orderPrice.getItemAmount() - count);
-                    changePlayerOrders(player.getUniqueId(), count, orderPrice);
+                    changePlayerOrders(PlayerBazaar.getId(player), count, orderPrice);
                     break;
                 }
                 else {
                     count-=newCount;
-                    changePlayerOrders(player.getUniqueId(), newCount, orderPrice);
+                    changePlayerOrders(PlayerBazaar.getId(player), newCount, orderPrice);
 
                     toRemove.add(orderPrice);
                 }
@@ -77,12 +76,12 @@ public class BazaarListeners implements Listener {
                 if (newCount > count) {
                     orderPrice.setItemAmount(orderPrice.getItemAmount() - count);
 
-                    changePlayerOrders(player.getUniqueId(), count, orderPrice);
+                    changePlayerOrders(PlayerBazaar.getId(player), count, orderPrice);
                     break;
                 }
                 else {
                     count-=newCount;
-                    changePlayerOrders(player.getUniqueId(), newCount, orderPrice);
+                    changePlayerOrders(PlayerBazaar.getId(player), newCount, orderPrice);
 
                     toRemove.add(orderPrice);
                 }
@@ -96,7 +95,7 @@ public class BazaarListeners implements Listener {
         for (Map.Entry<UUID, List<PlayerOrder>> entry : orderPrice.getPlayers().entrySet()) {
             if (count <= 0)
                 return;
-            if (uuid.equals(entry.getKey()))
+            if (PlayerBazaar.isOwn(uuid, entry.getKey()))
                 continue;
 
             PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(entry.getKey());
@@ -131,7 +130,7 @@ public class BazaarListeners implements Listener {
                         orderPrice.setOrderAmount(orderPrice.getOrderAmount()-1);
 
                     String itemName = DeluxeBazaar.getInstance().itemsFile.getString("items." + order.getItem().getName() + ".name");
-                    Player player = Bukkit.getPlayer(entry.getKey());
+                    Player player = PlayerBazaar.getOnlinePlayer(entry.getKey());
                     if (player != null && player.isOnline())
                         Utils.sendMessage(player, order.getType().equals(OrderType.BUY) ? "filled_buy_order" : "filled_sell_offerr", new PlaceholderUtil()
                                 .addPlaceholder("%total_amount%", String.valueOf(totalCount))

@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class ItemHandler {
     public int getSellableItemCount(Player player, String item) {
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(player);
 
         HashMap<String, Integer> items = playerBazaar.getSellableItems();
         if (items.isEmpty())
@@ -90,6 +90,9 @@ public class ItemHandler {
     }
 
     public void sellBazaarItems(Player player, HashMap<String, Integer> itemList) {
+        if (PlayerBazaar.isBlocked(player, true))
+            return;
+
         if (itemList == null || itemList.isEmpty()) {
             Utils.sendMessage(player, "no_sellable_item");
             return;
@@ -145,7 +148,7 @@ public class ItemHandler {
                     .addPlaceholder("%player_name%", player.getName())
                     .addPlaceholder("%player_displayname%", player.getDisplayName()));
 
-        DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER SOLD ALL] " + player.getName() + " (" + player.getUniqueId() + ") sold " + logText + " for total " + (totalPrice) + " coins.");
+        DeluxeBazaar.getInstance().dataHandler.writeToLog("[PLAYER SOLD ALL] " + player.getName() + " (" + PlayerBazaar.getId(player) + ") sold " + logText + " for total " + (totalPrice) + " coins.");
     }
 
     public void giveBazaarItems(Player player, ItemStack item, int amount) {
@@ -213,7 +216,7 @@ public class ItemHandler {
     }
 
     public void updateBazaarItem(Player player, String item) {
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(player);
 
         List<ItemStack> items = getSellableBazaarItems(player, item);
         int count = 0;
@@ -271,7 +274,7 @@ public class ItemHandler {
                 newSellable.put(entry.getKey(), entry.getValue());
         }
 
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player.getUniqueId()));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(player);
         playerBazaar.setSellableItems(newSellable);
     }
 

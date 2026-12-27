@@ -54,6 +54,17 @@ class VersionSmokeTest {
         }
     }
 
+    @Test void bazaarCommandNeedsBypassByDefault() throws Exception {
+        try (java.io.InputStream config = getClass().getResourceAsStream("/config.yml");
+             java.io.InputStream plugin = getClass().getResourceAsStream("/plugin.yml")) {
+            String permission = YamlConfiguration.loadConfiguration(new InputStreamReader(config, StandardCharsets.UTF_8)).getString("permissions.player_commands.command");
+            assertEquals("deluxebazaar.access.bypass", permission);
+            org.bukkit.permissions.Permission declared = new org.bukkit.plugin.PluginDescriptionFile(plugin).getPermissions().get(0);
+            assertEquals(permission, declared.getName());
+            assertEquals(org.bukkit.permissions.PermissionDefault.OP, declared.getDefault());
+        }
+    }
+
     @Test void configVersionMatchesCode() throws Exception {
         try (java.io.InputStream in = getClass().getResourceAsStream("/config.yml")) {
             assertEquals(4.7, YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8)).getDouble("file_versions"));

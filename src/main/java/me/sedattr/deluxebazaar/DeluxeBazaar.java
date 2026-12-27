@@ -63,6 +63,7 @@ public class DeluxeBazaar extends JavaPlugin {
     public EcoItemsAddon ecoItemsAddon = null;
     public MMOItemsAddon mmoItemsAddon = null;
     public ExecutableItemsAddon executableItemsAddon = null;
+    public NovaProfilAddon novaProfilAddon = null;
     public boolean started = false;
     public double fileVersions = 4.7;
 
@@ -92,6 +93,8 @@ public class DeluxeBazaar extends JavaPlugin {
 
         long time = System.currentTimeMillis();
         dataHandler.setupDatabase();
+        if (this.novaProfilAddon != null)
+            this.novaProfilAddon.deleteOldOrders();
 
         Logger.sendConsoleMessage("Database successfully loaded! Took &f" + (System.currentTimeMillis() - time) + "ms %level_color%to complete!", Logger.LogLevel.INFO);
 

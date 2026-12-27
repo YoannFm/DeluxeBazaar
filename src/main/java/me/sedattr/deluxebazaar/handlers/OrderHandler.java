@@ -39,7 +39,7 @@ public class OrderHandler {
         }
 
         // removing order from player's orders
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(order.getPlayer());
         if (type.equals(OrderType.BUY))
             playerBazaar.getBuyOrders().remove(order);
         else
@@ -62,12 +62,12 @@ public class OrderHandler {
 
             oldOrderPrice.setOrderAmount(oldOrderPrice.getOrderAmount() - 1);
 
-            List<PlayerOrder> playerOrders = oldOrderPrice.getPlayers().getOrDefault(player.getUniqueId(), new ArrayList<>());
+            List<PlayerOrder> playerOrders = oldOrderPrice.getPlayers().getOrDefault(order.getPlayer(), new ArrayList<>());
             playerOrders.remove(order);
             if (playerOrders.isEmpty())
-                oldOrderPrice.getPlayers().remove(player.getUniqueId());
+                oldOrderPrice.getPlayers().remove(order.getPlayer());
             else
-                oldOrderPrice.getPlayers().put(player.getUniqueId(), playerOrders);
+                oldOrderPrice.getPlayers().put(order.getPlayer(), playerOrders);
         }
 
         // Add to new OrderPrice entry
@@ -80,9 +80,9 @@ public class OrderHandler {
             newOrderPrice.setOrderAmount(newOrderPrice.getOrderAmount() + 1);
         }
 
-        List<PlayerOrder> playerOrders = newOrderPrice.getPlayers().getOrDefault(player.getUniqueId(), new ArrayList<>());
+        List<PlayerOrder> playerOrders = newOrderPrice.getPlayers().getOrDefault(order.getPlayer(), new ArrayList<>());
         playerOrders.add(order);
-        newOrderPrice.getPlayers().put(player.getUniqueId(), playerOrders);
+        newOrderPrice.getPlayers().put(order.getPlayer(), playerOrders);
     }
 
     public void createOrder(OfflinePlayer player, PlayerOrder playerOrder) {
@@ -99,12 +99,12 @@ public class OrderHandler {
             prices.set(prices.indexOf(orderPrice), orderPrice);
         }
 
-        List<PlayerOrder> playerOrders = orderPrice.getPlayers().getOrDefault(player.getUniqueId(), new ArrayList<>());
+        List<PlayerOrder> playerOrders = orderPrice.getPlayers().getOrDefault(playerOrder.getPlayer(), new ArrayList<>());
         playerOrders.add(playerOrder);
-        orderPrice.getPlayers().put(player.getUniqueId(), playerOrders);
+        orderPrice.getPlayers().put(playerOrder.getPlayer(), playerOrders);
 
         // adding order to player's orders
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(playerOrder.getPlayer());
         if (playerOrder.getType().equals(OrderType.BUY))
             playerBazaar.getBuyOrders().add(playerOrder);
         else
@@ -176,8 +176,7 @@ public class OrderHandler {
         if (player == null)
             return 0;
 
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player.getUniqueId()));
-        List<PlayerOrder> orders = type.contains("sell") ? playerBazaar.getBuyOrders() : playerBazaar.getSellOffers();
+        List<PlayerOrder> orders = PlayerBazaar.getOwnOrders(player, type.contains("sell") ? OrderType.BUY : OrderType.SELL);
         if (orders.isEmpty())
             return 0;
 
@@ -237,8 +236,7 @@ public class OrderHandler {
 
         int itemCount = 0;
         if (player != null) {
-            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(player.getUniqueId());
-            List<PlayerOrder> orders = type.equalsIgnoreCase("buy") ? playerBazaar.getSellOffers() : playerBazaar.getBuyOrders();
+            List<PlayerOrder> orders = PlayerBazaar.getOwnOrders(player, type.equalsIgnoreCase("buy") ? OrderType.SELL : OrderType.BUY);
 
             if (!orders.isEmpty())
                 for (PlayerOrder playerOrder : orders) {

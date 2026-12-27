@@ -76,7 +76,7 @@ public class OrdersMenu {
         if (this.section == null)
             return;
 
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(player);
 
         HInventory gui = DeluxeBazaar.getInstance().menuHandler.createInventory(this.player, section, playerBazaar.getCategory(), new PlaceholderUtil()
                 .addPlaceholder("%current_page%", String.valueOf(page))

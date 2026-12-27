@@ -37,7 +37,7 @@ public class Placeholders extends PlaceholderExpansion {
 
         // %bazaar_buy_orders%
         if (identifier.contains("buy_orders")) {
-            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(player.getUniqueId());
+            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(PlayerBazaar.getId(player));
             if (playerBazaar == null)
                 return "0";
 
@@ -46,7 +46,7 @@ public class Placeholders extends PlaceholderExpansion {
 
         // %bazaar_sell_offers%
         if (identifier.contains("sell_offers")) {
-            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(player.getUniqueId());
+            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(PlayerBazaar.getId(player));
             if (playerBazaar == null)
                 return "0";
 
@@ -65,7 +65,7 @@ public class Placeholders extends PlaceholderExpansion {
 
         // %bazaar_mode%
         if (identifier.contains("mode")) {
-            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(player.getUniqueId());
+            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(PlayerBazaar.getId(player));
             if (playerBazaar == null)
                 return DeluxeBazaar.getInstance().configFile.getString("settings.default_mode", "direct");
 
@@ -74,7 +74,7 @@ public class Placeholders extends PlaceholderExpansion {
 
         // %bazaar_category%
         if (identifier.contains("category")) {
-            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(player.getUniqueId());
+            PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.get(PlayerBazaar.getId(player));
             if (playerBazaar == null)
                 return DeluxeBazaar.getInstance().configFile.getString("settings.default_category", "mining");
 

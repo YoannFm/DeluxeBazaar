@@ -25,7 +25,7 @@ public class ItemListeners implements Listener {
         if (item == null || item.getType().equals(Material.AIR))
             return;
 
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(e.getPlayer().getUniqueId(), new PlayerBazaar(e.getPlayer()));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(e.getPlayer());
         if (playerBazaar == null)
             return;
 
@@ -54,7 +54,7 @@ public class ItemListeners implements Listener {
         if (item.getType().equals(Material.AIR))
             return;
 
-        PlayerBazaar playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(e.getPlayer().getUniqueId(), new PlayerBazaar(e.getPlayer()));
+        PlayerBazaar playerBazaar = PlayerBazaar.of(e.getPlayer());
         if (playerBazaar == null)
             return;
 

@@ -38,6 +38,10 @@ settings:
   disable_price_lore: true # if you enable this setting, plugin will remove buy/sell price if buy/sell is disabled.
   open_menu_directly: false # /bazaar command will open menu directly if enabled.
 
+# PROFILES (only used with NovaProfil, every profile has its own orders)
+profiles:
+  trade_between_own_profiles: true # Can a player buy/sell from the orders of their other profiles? It can be used to move money between profiles
+
 # PLUGIN ECONOMY
 economy:
   type: "vault" # Types: vault, royaleeconomy_balance, royaleeconomy_bank, lands, tokenmanager, playerpoints, yaml, ultraeconomy, edprison
@@ -112,7 +116,7 @@ permissions:
     enabled: false
     permission: "deluxebazaar.search"
   player_commands:
-    command: ""
+    command: "deluxebazaar.access.bypass" # Needed for every /bazaar command. Players without it can only use the NPC (see README). Set to "" to let everyone use /bazaar.
     menu: ""
     buy: "bazaar.buy"
     sell: "bazaar.sell"

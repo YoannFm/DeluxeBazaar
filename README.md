@@ -29,8 +29,30 @@ their progress across categories and items.
 
 ## Commands
 
-- `/bazaar` (aliases: `/deluxebazaar`, `/bz`, `/bzr`) — open the bazaar
+- `/bazaar` (aliases: `/deluxebazaar`, `/bz`, `/bzr`) — open the bazaar (needs `deluxebazaar.access.bypass`)
 - `/bazaaradmin` (aliases: `/deluxebazaaradmin`, `/bzadmin`, `/bzradmin`) — admin tools
+
+## NPC-only access
+
+By default players can only open the bazaar through an NPC. Every `/bazaar`
+command, including `buy`, `sell` and `sellall`, needs the permission
+`deluxebazaar.access.bypass` (default: op).
+
+The NPC must run `bazaaradmin menu <player>` **from the console**, not as the
+player. Players then need no permission:
+
+| NPC plugin | Setup |
+|---|---|
+| Citizens | `/npc command add bazaaradmin menu <p>` (NPC selected, without `-p`) |
+| FancyNpcs | `/npc action <npc> any_click add console_command bazaaradmin menu {player}` |
+| ZNPCsPlus | `/npc action add consolecommand <id> ANY_CLICK 0 0 bazaaradmin menu {player}` |
+| NPCS | `/npcs addcommand CLICK console bazaaradmin menu <player>` (NPC selected) |
+| FoNPC | `/fonpc edit <npc> actions any_click add console_command bazaaradmin menu {player_name}` |
+| Adyeshach | `/ady edit <id> t:command`, then add the line `console:bazaaradmin menu @player` |
+
+Upgrading: an existing `config.yml` is not changed. Set
+`permissions.player_commands.command` to `"deluxebazaar.access.bypass"` in it,
+then run `/bazaaradmin reload`.
 
 ## Installation
 

@@ -48,12 +48,20 @@ public class MainMenu implements MenuManager {
     }
 
     public void openMenu(String category, int page) {
+        if (PlayerBazaar.isBlocked(player, true)) {
+            // orders of the previous mode can still be collected or cancelled
+            PlayerBazaar playerBazaar = PlayerBazaar.of(player);
+            if (!playerBazaar.getBuyOrders().isEmpty() || !playerBazaar.getSellOffers().isEmpty())
+                new OrdersMenu(player).openMenu(1);
+            return;
+        }
+
         if (section == null)
             return;
 
         this.category = category;
         this.page = page;
-        this.playerBazaar = DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player));
+        this.playerBazaar = PlayerBazaar.of(player);
         if (!category.equalsIgnoreCase("search"))
              playerBazaar.setCategory(category);
 

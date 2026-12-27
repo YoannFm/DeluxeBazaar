@@ -24,6 +24,9 @@ public class SellAllMenu {
     }
 
     public void openMenu(HashMap<String, Integer> items) {
+        if (PlayerBazaar.isBlocked(player, true))
+            return;
+
         if (section == null)
             return;
 
@@ -60,7 +63,7 @@ public class SellAllMenu {
 
                     DeluxeBazaar.getInstance().itemHandler.sellBazaarItems(player, items);
                     if (goBack) {
-                        new MainMenu(player).openMenu(DeluxeBazaar.getInstance().players.getOrDefault(player.getUniqueId(), new PlayerBazaar(player.getUniqueId())).getCategory(), 1);
+                        new MainMenu(player).openMenu(PlayerBazaar.of(player).getCategory(), 1);
                     }
                 }));
         }
